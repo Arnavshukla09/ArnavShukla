@@ -772,10 +772,11 @@
     flex-direction: column;
     isolation: isolate;
   }
-  .hud-card.project:hover {
+  .hud-card.project:hover,
+  .hud-card.project:has(:focus-visible) {
     transform:none;
-    border-color:var(--card-border-elevated);
-    box-shadow:var(--card-rim), var(--card-shadow);
+    border-color:var(--card-accent, var(--amber));
+    box-shadow:var(--card-rim), var(--card-shadow-hover), 0 0 28px var(--card-glow);
   }
   .project-content {
     padding: 32px;
@@ -793,9 +794,14 @@
     overflow:hidden;
     pointer-events:none;
     user-select:none;
-    opacity:.6;
+    opacity:0;
     -webkit-mask-image:linear-gradient(to right, transparent, #000 65%);
     mask-image:linear-gradient(to right, transparent, #000 65%);
+    transition:opacity .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .project:hover .project-art,
+  .project:has(:focus-visible) .project-art {
+    opacity:.95;
   }
   .project-art img {
     width:100%;
@@ -803,6 +809,13 @@
     object-fit:cover;
     object-position:top center;
     display:block;
+    filter:brightness(1.12) saturate(1.08);
+    transform:translateX(18px) scale(1.035);
+    transition:transform .65s cubic-bezier(.2,.7,.2,1);
+  }
+  .project:hover .project-art img,
+  .project:has(:focus-visible) .project-art img {
+    transform:translateX(0) scale(1);
   }
   .project-art::after {
     content:'';
@@ -810,7 +823,6 @@
     inset:0;
     background:linear-gradient(to bottom, transparent 55%, var(--card-gradient-2));
   }
-  :root[data-theme="dark"] .project-art { opacity:.4; }
   @media (max-width:760px) {
     .project-content { width:100%; padding:24px; }
     .project-art { display:none; }
@@ -834,12 +846,12 @@
   .project-text-inner { overflow: hidden; padding-top: 8px; }
 
   .project:hover .project-title,
-  .project:focus-within .project-title {
+  .project:has(:focus-visible) .project-title {
     color: var(--card-accent);
     text-shadow: 0 1px 3px var(--card-glow), 0 2px 10px var(--card-glow);
   }
   .project:hover .chip,
-  .project:focus-within .chip {
+  .project:has(:focus-visible) .chip {
     color: var(--text);
     background: var(--bg);
     border-color: var(--card-accent, var(--teal));
@@ -886,10 +898,12 @@
   .stat-chip.amber { color: var(--amber); border: 1px solid var(--amber); transition: all 0.3s; }
   .stat-chip.blue { color: var(--blue); border: 1px solid var(--blue); transition: all 0.3s; }
   .project:hover .stat-chip,
-  .project:focus-within .stat-chip { box-shadow:0 0 15px var(--card-glow); }
+  .project:has(:focus-visible) .stat-chip { box-shadow:0 0 15px var(--card-glow); }
   @media (prefers-reduced-motion:reduce) {
+    .hud-card.project, .project .project-art, .project .project-art img,
     .project .project-title, .project .chip, .project .stat-chip,
     .project .project-text-accordion, .project .project-expand-btn svg { transition:none; }
+    .project .project-art img { transform:none; }
   }
   .project-role{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-dim); margin-top:6px; }
   .project-desc{ margin-top:14px; color:var(--text); font-size:14.5px; max-width:70ch; }
