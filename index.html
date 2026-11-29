@@ -749,6 +749,7 @@
   .hud-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 32px;
   }
+  #projects > .hud-grid { grid-template-columns:minmax(0, 1fr); align-items:start; }
   .hud-card {
     background: linear-gradient(135deg, var(--card-gradient-1), var(--card-gradient-2));
     border: 1px solid var(--card-border-elevated);
@@ -769,40 +770,50 @@
     padding: 0;
     display: flex;
     flex-direction: column;
+    isolation: isolate;
+  }
+  .hud-card.project:hover {
+    transform:none;
+    border-color:var(--card-border-elevated);
+    box-shadow:var(--card-rim), var(--card-shadow);
   }
   .project-content {
     padding: 32px;
     flex: 1;
     display: flex;
     flex-direction: column;
+    position:relative;
+    z-index:1;
+    width:64%;
+    min-width:0;
   }
-  .project-image-wrapper {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.4s cubic-bezier(0.2,1,0.2,1);
-    background: #000;
+  .project-art {
+    position:absolute;
+    inset:0 0 0 64%;
+    overflow:hidden;
+    pointer-events:none;
+    user-select:none;
+    opacity:.6;
+    -webkit-mask-image:linear-gradient(to right, transparent, #000 65%);
+    mask-image:linear-gradient(to right, transparent, #000 65%);
   }
-  .hud-card.project:hover .project-image-wrapper {
-    grid-template-rows: 1fr;
+  .project-art img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:top center;
+    display:block;
   }
-  .project-image-inner {
-    overflow: hidden;
+  .project-art::after {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to bottom, transparent 55%, var(--card-gradient-2));
   }
-  .project-split-img {
-    min-height: 0;
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    object-position: top;
-    display: block;
-    opacity: 0.6;
-    filter: saturate(1.2);
-    transition: opacity 0.4s, transform 0.6s cubic-bezier(0.2,1,0.2,1);
-    transform: scale(1.05);
-  }
-  .hud-card.project:hover .project-split-img {
-    opacity: 1;
-    transform: scale(1);
+  :root[data-theme="dark"] .project-art { opacity:.4; }
+  @media (max-width:760px) {
+    .project-content { width:100%; padding:24px; }
+    .project-art { display:none; }
   }
   
   .project-expand-btn {
@@ -823,25 +834,17 @@
   .project-text-inner { overflow: hidden; padding-top: 8px; }
 
   .project:hover .project-title,
-  .project:hover .project-role,
-  .project:hover .project-desc {
+  .project:focus-within .project-title {
     color: var(--card-accent);
     text-shadow: 0 1px 3px var(--card-glow), 0 2px 10px var(--card-glow);
   }
-  .project:hover .project-bullets li {
-    color: var(--text);
-  }
-  .project:hover .project-bullets li::before {
-    color: var(--card-accent, var(--amber));
-    text-shadow: 0 0 8px var(--card-accent, var(--amber));
-  }
-  .project:hover .chip {
+  .project:hover .chip,
+  .project:focus-within .chip {
     color: var(--text);
     background: var(--bg);
     border-color: var(--card-accent, var(--teal));
     box-shadow: 0 4px 15px var(--card-glow, rgba(220,38,38,0.4));
     text-shadow: none;
-    font-weight: 600;
   }
   .project-desc { transform: translateZ(20px); }
   .project-bullets { transform: translateZ(20px); }
@@ -858,9 +861,17 @@
     transform: translateZ(30px);
     transition: background 0.3s ease;
   }
-  .project:hover .project-top {
-    background: linear-gradient(to bottom, var(--card-bg-glow, rgba(220, 38, 38, 0.05)) 0%, transparent 100%);
+  .project .project-top {
+    flex-direction:column;
+    margin:0 0 18px;
+    padding:0;
+    background:none;
+    transform:none;
   }
+  .project .project-score { justify-content:flex-start; }
+  .project .project-desc { margin-top:0; }
+  .project .project-expand-btn { border-top-color:var(--line); }
+  .project .chip { transition:color .3s, background-color .3s, border-color .3s, box-shadow .3s; }
   .project-title{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:18px; color:var(--text); text-shadow: var(--text-shadow-heading); transition: color 0.3s, text-shadow 0.3s; }
   .project-score { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; }
   .stat-chip {
@@ -874,9 +885,12 @@
   .stat-chip.teal { color: var(--teal); border: 1px solid var(--teal); transition: all 0.3s; }
   .stat-chip.amber { color: var(--amber); border: 1px solid var(--amber); transition: all 0.3s; }
   .stat-chip.blue { color: var(--blue); border: 1px solid var(--blue); transition: all 0.3s; }
-  .project:hover .stat-chip.teal { box-shadow: 0 0 15px rgba(220, 38, 38, 0.4); background: rgba(220, 38, 38, 0.05); }
-  .project:hover .stat-chip.amber { box-shadow: 0 0 15px rgba(180, 83, 9, 0.4); background: rgba(180, 83, 9, 0.05); }
-  .project:hover .stat-chip.blue { box-shadow: 0 0 15px rgba(14, 165, 233, 0.4); background: rgba(14, 165, 233, 0.05); }
+  .project:hover .stat-chip,
+  .project:focus-within .stat-chip { box-shadow:0 0 15px var(--card-glow); }
+  @media (prefers-reduced-motion:reduce) {
+    .project .project-title, .project .chip, .project .stat-chip,
+    .project .project-text-accordion, .project .project-expand-btn svg { transition:none; }
+  }
   .project-role{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-dim); margin-top:6px; }
   .project-desc{ margin-top:14px; color:var(--text); font-size:14.5px; max-width:70ch; }
   .project-bullets{ margin-top:14px; list-style:none; }
@@ -1342,10 +1356,8 @@ border-radius:18px; overflow:hidden; box-shadow: var(--card-rim), var(--card-sha
           </div>
         </div>
       </div>
-      <div class="project-image-wrapper">
-        <div class="project-image-inner">
-          <img src="assets/ruralhealth.jpg" class="project-split-img" alt="">
-        </div>
+      <div class="project-art" aria-hidden="true">
+        <img src="assets/ruralhealth.jpg" alt="" loading="lazy" decoding="async">
       </div>
     </article>
 
@@ -1387,10 +1399,8 @@ border-radius:18px; overflow:hidden; box-shadow: var(--card-rim), var(--card-sha
           </div>
         </div>
       </div>
-      <div class="project-image-wrapper">
-        <div class="project-image-inner">
-          <img src="assets/eco-loop.jpg" class="project-split-img" alt="">
-        </div>
+      <div class="project-art" aria-hidden="true">
+        <img src="assets/eco-loop.jpg" alt="" loading="lazy" decoding="async">
       </div>
     </article>
 
@@ -1435,10 +1445,8 @@ border-radius:18px; overflow:hidden; box-shadow: var(--card-rim), var(--card-sha
           </div>
         </div>
       </div>
-      <div class="project-image-wrapper">
-        <div class="project-image-inner">
-          <img src="assets/talentmatch.jpg" class="project-split-img" alt="">
-        </div>
+      <div class="project-art" aria-hidden="true">
+        <img src="assets/talentmatch.jpg" alt="" loading="lazy" decoding="async">
       </div>
     </article>
 
@@ -1482,10 +1490,8 @@ border-radius:18px; overflow:hidden; box-shadow: var(--card-rim), var(--card-sha
           </div>
         </div>
       </div>
-      <div class="project-image-wrapper">
-        <div class="project-image-inner">
-          <img src="assets/campuscart.jpg" class="project-split-img" alt="">
-        </div>
+      <div class="project-art" aria-hidden="true">
+        <img src="assets/campuscart.jpg" alt="" loading="lazy" decoding="async">
       </div>
     </article>
       
