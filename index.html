@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arnav Shukla — Systems &amp; AI Engineer</title>
+<title>Arnav Shukla — Software Engineering Portfolio</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A059' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
-<meta name="description" content="Arnav Shukla's portfolio: offline-first healthcare, HVAC control simulation, resume matching, and full-stack applications. B.Tech CSE student at VIT Bhopal.">
-<meta property="og:title" content="Arnav Shukla — Systems & AI Engineer">
+<meta name="description" content="Arnav Shukla's software engineering portfolio. B.Tech Computer Science student at VIT Bhopal, open to software engineering roles and internships. Explore backend, full-stack, and applied AI projects.">
+<meta property="og:title" content="Arnav Shukla — Software Engineering Portfolio">
 <meta property="og:description" content="Explore Arnav Shukla's work in accessible healthcare, HVAC control simulation, resume matching, and full-stack engineering.">
 <meta property="og:image" content="https://arnav-shukla.vercel.app/og-image.jpg">
-<meta property="og:image:alt" content="Arnav Shukla — Systems and AI Engineer portfolio">
+<meta property="og:image:alt" content="Arnav Shukla — Software engineering portfolio">
 <meta property="og:url" content="https://arnav-shukla.vercel.app/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://arnav-shukla.vercel.app/">
@@ -302,6 +302,7 @@
   }
 
   .hero{
+    border-top:none;
     padding:96px 0 72px;
     display:flex;
     flex-direction: row;
@@ -312,6 +313,7 @@
   }
   .hero-content {
     flex: 1;
+    min-width: 0;
     max-width: 500px;
   }
   .hero-visual {
@@ -480,6 +482,7 @@
   .availability-badge {
     display: inline-flex;
     align-items: center;
+    max-width: 100%;
     gap: 10px;
     padding: 6px 16px;
     border-radius: 4px;
@@ -488,6 +491,8 @@
     font-family: 'Cinzel', serif;
     font-size: 13.5px;
     font-weight: 700;
+    line-height: 1.6;
+    text-align: left;
     color: var(--amber);
     letter-spacing: 0.1em;
     margin-bottom: 22px;
@@ -495,6 +500,7 @@
     box-shadow: inset 0 0 15px rgba(197, 160, 89, 0.1), 0 0 15px rgba(197, 160, 89, 0.1);
   }
   .pulse-dot {
+    flex-shrink: 0;
     width: 6px;
     height: 6px;
     background-color: var(--amber);
@@ -531,6 +537,17 @@
   }
   h1 .accent{ color:var(--amber); text-shadow: var(--text-shadow-accent); }
 
+  .hero-name{ font-size:clamp(36px,4.6vw,58px); }
+  .hero-tagline{
+    margin-top:16px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:clamp(16px,1.8vw,20px);
+    line-height:1.5;
+    color:var(--text-dim);
+    text-shadow:var(--text-shadow-subtle);
+  }
+  .hero-tagline .accent{ color:var(--amber); text-shadow:var(--text-shadow-accent); }
+
   .hero-sub{
     margin-top:22px;
     font-size:16.5px;
@@ -540,7 +557,7 @@
   .hero-sub strong{ color:var(--text); font-weight:600; }
 
   .hero-actions{
-    display:flex; gap:16px; margin:32px 0 48px 0; justify-content:flex-start;
+    display:flex; flex-wrap:wrap; gap:16px; margin:32px 0 48px 0; justify-content:flex-start;
   }
   
   .status-row{
@@ -1169,16 +1186,16 @@ border-radius:18px; overflow:hidden; box-shadow: var(--card-rim), var(--card-sha
 <div class="wrap">
 
   <!-- HERO -->
-  <section class="hero" style="border-top:none; padding-top:96px;">
+  <section class="hero" aria-labelledby="hero-name">
     <div class="hero-content">
       <div class="availability-badge">
         <span class="pulse-dot"></span>
-        OPEN TO FULL STACK & AI ENGINEERING ROLES
+        <span>OPEN TO SOFTWARE ENGINEERING ROLES &amp; INTERNSHIPS</span>
       </div>
-      <h1>Orchestrating <br/><span class="accent">Intelligent Systems</span></h1>
-      <h2 style="font-family: 'Cinzel', serif; font-size: 20px; color: var(--text); margin-top: 15px; letter-spacing: 0.05em;">ARNAV SHUKLA</h2>
+      <h1 id="hero-name" class="hero-name">ARNAV SHUKLA</h1>
+      <p class="hero-tagline">Orchestrating <span class="accent">Intelligent Systems</span></p>
       <p class="hero-sub">
-        I am a <strong style="color: var(--text);">B.Tech Computer Science</strong> student at <strong style="color: var(--text);">VIT Bhopal University</strong>. I build accessible healthcare workflows, simulation-based control systems, and practical AI applications. My current work focuses on offline synchronization, reliable backend APIs, and browser-based tools. I am seeking <strong style="color: var(--amber);">Full Stack &amp; AI Engineering roles</strong> where I can bring these systems from implementation through testing and deployment.
+        I am a <strong style="color: var(--text);">B.Tech Computer Science</strong> student at <strong style="color: var(--text);">VIT Bhopal University</strong>. I build accessible healthcare workflows, simulation-based control systems, and practical AI applications. My current work focuses on offline synchronization, reliable backend APIs, and browser-based tools. I am seeking <strong style="color: var(--amber);">software engineering roles and internships</strong> where I can bring these systems from implementation through testing and deployment.
       </p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">View Projects</a>
@@ -1186,7 +1203,7 @@ border-radius:18px; overflow:hidden; box-shadow: var(--card-rim), var(--card-sha
         <a href="assets/Arnav_Shukla_Resume.pdf" class="btn btn-ghost" style="border-color: var(--amber); color: var(--amber);" target="_blank" download>Resume</a>
       </div>
       <div class="status-row">
-        <div class="status-item"><b>4</b>featured projects</div>
+        <div class="status-item"><b>8.66 / 10</b>CGPA</div>
         <div class="status-item"><b>B.Tech</b>Computer Science</div>
         <div class="status-item"><b>VIT</b>Bhopal</div>
       </div>
