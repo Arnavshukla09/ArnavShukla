@@ -1826,12 +1826,40 @@ border-radius:18px; overflow:hidden; box-shadow: var(--card-rim), var(--card-sha
       const mat4DMid = new THREE.MeshStandardMaterial({
         color: 0xffffff, emissive: 0xff0033, emissiveIntensity: 2.0, wireframe: true, transparent: true, opacity: 0.8
       });
-      const meshMid = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.65, 0.65), mat4DMid);
+      const meshMid = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.65, 6), mat4DMid);
       
       const mat4DCore = new THREE.MeshStandardMaterial({
         color: 0xffffff, emissive: 0xffd700, emissiveIntensity: 5.0, roughness: 0.1, transparent: true, opacity: 0.95
       });
-      const meshCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.3, 0), mat4DCore);
+      const corePlateMat = new THREE.MeshStandardMaterial({
+        color: 0xf8fafc, metalness: 0.3, roughness: 0.36, flatShading: true
+      });
+      const corePlateEdgeMat = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.9 });
+      const meshCore = new THREE.Group();
+
+      // Build a small armored, faceted sphere from individually outlined hex plates.
+      const phi = (1 + Math.sqrt(5)) / 2;
+      const plateDirections = [
+        [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+        [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+        [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
+      ];
+      const plateGeometry = new THREE.CylinderGeometry(0.135, 0.135, 0.055, 6);
+      const plateEdges = new THREE.EdgesGeometry(plateGeometry);
+      plateDirections.forEach((coords) => {
+        const direction = new THREE.Vector3(coords[0], coords[1], coords[2]).normalize();
+        const plate = new THREE.Group();
+        const panel = new THREE.Mesh(plateGeometry, corePlateMat);
+        const seams = new THREE.LineSegments(plateEdges, corePlateEdgeMat);
+        plate.add(panel, seams);
+        plate.position.copy(direction).multiplyScalar(0.235);
+        plate.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction);
+        meshCore.add(plate);
+      });
+
+      // Leave the glowing jewel visible through the gaps between the armor plates.
+      const coreJewel = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16, 0), mat4DCore);
+      meshCore.add(coreJewel);
 
       branches3.add(meshOuter);
       branches3.add(meshMid);
@@ -1877,6 +1905,11 @@ border-radius:18px; overflow:hidden; box-shadow: var(--card-rim), var(--card-sha
           mat4DCore.emissiveIntensity = 0;
           mat4DCore.metalness = 0.9;
           mat4DCore.roughness = 0.1;
+
+          corePlateMat.color.setHex(0x858b95);
+          corePlateMat.metalness = 0.95;
+          corePlateMat.roughness = 0.2;
+          corePlateEdgeMat.color.setHex(0x1e293b);
           
           coreLight.color.setHex(0xC5A059);
           coreLight.intensity = 4.0;
@@ -1913,6 +1946,11 @@ border-radius:18px; overflow:hidden; box-shadow: var(--card-rim), var(--card-sha
           mat4DCore.emissiveIntensity = 5.0;
           mat4DCore.metalness = 0.0;
           mat4DCore.roughness = 0.1;
+
+          corePlateMat.color.setHex(0xf8fafc);
+          corePlateMat.metalness = 0.3;
+          corePlateMat.roughness = 0.36;
+          corePlateEdgeMat.color.setHex(0x64748b);
           
           coreLight.color.setHex(0xff0022);
           coreLight.intensity = 2.0;
