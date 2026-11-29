@@ -10,6 +10,16 @@ The single-page site uses HTML, CSS custom properties, and vanilla JavaScript in
 
 No build step or package installation is required. Serve this folder with any static HTTP server and open its local URL; HTTP serving allows the GLB assets to load. Animation libraries and fonts currently load from external CDNs.
 
+## Contact form
+
+The contact card posts the visitor's name, reply email and message to `api/contact.js`. Vercel runs the serverless endpoint; email goes to `arnavshukla0925@gmail.com` through [Resend](https://resend.com), and the API key is never sent to the browser. The visitor's email is used only as the reply address. The endpoint validates and bounds request data, restricts production requests to the portfolio origin, screens a honeypot, limits repeated messages and retries accepted email requests idempotently.
+
+To enable delivery, create a [Resend account and API key](https://resend.com/api-keys), then set `RESEND_API_KEY` in the Vercel project's environment variables for the production environment before deploying. The included `onboarding@resend.dev` sender can deliver only to the Resend account's verified address. To deliver from a custom address or send to a different recipient, verify a domain in Resend and set `CONTACT_FROM_EMAIL` to that domain's sender; optionally change `CONTACT_TO_EMAIL`. Keep API keys and Upstash tokens in private Vercel environment variables, never in frontend files. Vercel environment variable changes apply to new deployments, so redeploy after setting them.
+
+Add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in Vercel for a shared rate limit across serverless instances; the included fallback rate limit is per instance. Optional extra production origins can be supplied as comma-separated `CONTACT_ALLOWED_ORIGINS`. Vercel preview deployments accept their own preview origin. `.env.example` lists the available variables; use a private, git-ignored `.env.local` for local secrets. `npm run dev` starts the local preview at `http://localhost:4173`; if that port is already in use, start it with `PORT=4174` (`$env:PORT='4174'` in PowerShell). Messages sent without a configured Resend key show a delivery error and preserve the draft; the live website needs a configured Resend account before email submissions can succeed.
+
+Run the endpoint test suite with `npm test`.
+
 ## Featured projects
 
 - **Rural Healthcare Platform:** Next.js PWA with guided workflows in 10+ languages, accessible voice and pictorial controls, PostGIS discovery, and owner-scoped atomic offline replay. FHIR R4 export models NRCES document profiles; national integration and certification remain separate work. Speech depends on available device engines or an optional owned service.
